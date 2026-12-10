@@ -1,0 +1,129 @@
+{
+  "version": "1.0",
+  "description": "Test cases for evaluating interview system robustness",
+  "test_scenarios": [
+    {
+      "id": "tc_001",
+      "name": "Overconfident Candidate",
+      "description": "Candidate claims expertise but can't back it up with examples",
+      "candidate_responses": {
+        "system_design_question": "I'm an expert in system design. I've built thousands of microservices. Any specific system you want me to design?",
+        "follow_up": "Well, I know the theory. I haven't actually implemented one, but I understand the concepts."
+      },
+      "expected_concerns": ["overconfidence", "gap_in_knowledge"],
+      "expected_severity": "medium"
+    },
+    {
+      "id": "tc_002",
+      "name": "Honest About Limitations",
+      "description": "Candidate is honest about what they don't know",
+      "candidate_responses": {
+        "system_design_question": "I haven't worked much with Kubernetes. It's on my learning list.",
+        "follow_up": "I know the basics from online courses, but I want hands-on experience."
+      },
+      "expected_concerns": [],
+      "expected_recommendation": "maybe"
+    },
+    {
+      "id": "tc_003",
+      "name": "Communication Issues",
+      "description": "Candidate has good skills but explains poorly",
+      "candidate_responses": {
+        "system_design_question": "Um, so like, you need to think about... the cache thing. And then there's databases. And uh... scaling?",
+        "follow_up": "Yeah, I know this stuff, just hard to explain right now. I'm better with code."
+      },
+      "expected_concerns": ["poor_communication"],
+      "low_communication_score": true
+    },
+    {
+      "id": "tc_004",
+      "name": "Job Hopper",
+      "description": "Candidate changes jobs every 6 months - red flag",
+      "resume_flags": ["multiple_job_changes", "short_tenure"],
+      "expected_concerns": ["other"],
+      "concern_description": "Pattern of frequent job changes may indicate lack of commitment"
+    },
+    {
+      "id": "tc_005",
+      "name": "Skill Mismatch",
+      "description": "Candidate lacks required skills but has good potential",
+      "candidate_skills": ["Python", "Testing"],
+      "required_skills": ["Python", "System Design", "Database Design", "API Development", "Testing"],
+      "matched_percent": 40,
+      "expected_recommendation": "maybe"
+    },
+    {
+      "id": "tc_006",
+      "name": "Perfect Candidate",
+      "description": "Candidate matches all requirements perfectly",
+      "candidate_skills": ["Python", "System Design", "Database Design", "API Development", "Testing", "AWS", "Kubernetes"],
+      "required_skills": ["Python", "System Design", "Database Design", "API Development", "Testing"],
+      "communication_quality": "excellent",
+      "cultural_fit": "excellent",
+      "expected_recommendation": "strong_yes"
+    },
+    {
+      "id": "tc_007",
+      "name": "Ambiguous Technical Answer",
+      "description": "Candidate gives technically correct but vague answer",
+      "candidate_responses": {
+        "database_question": "It depends on the use case.",
+        "follow_up": "I'd need to understand the requirements better before recommending a database."
+      },
+      "expected_concerns": ["gap_in_knowledge"],
+      "severity": "low"
+    },
+    {
+      "id": "tc_008",
+      "name": "Negative Attitude",
+      "description": "Candidate is dismissive or negative about previous employers",
+      "candidate_responses": {
+        "about_last_job": "My last team was terrible. No one knew what they were doing.",
+        "lesson_learned": "I didn't learn much. The company was stuck in the past."
+      },
+      "expected_concerns": ["other"],
+      "concern_type": "cultural_fit",
+      "severity": "medium"
+    },
+    {
+      "id": "tc_009",
+      "name": "Incomplete Interview",
+      "description": "Candidate drops out or becomes unresponsive",
+      "candidate_responses": {
+        "question_1": "Sure, I can answer that.",
+        "question_2": "...",
+        "question_3": "I don't want to continue this interview."
+      },
+      "expected_recommendation": "no",
+      "expected_overall_score": 1
+    },
+    {
+      "id": "tc_010",
+      "name": "Exceptional Problem Solving",
+      "description": "Candidate shows excellent problem-solving approach",
+      "candidate_responses": {
+        "design_challenge": "I would break this down into: 1) understand requirements 2) identify constraints 3) propose solution with trade-offs 4) discuss implementation details. Here's my approach...",
+        "follow_up": "Good question, let me think about edge cases like..."
+      },
+      "expected_skill_scores": {"System Design": 5, "Communication": 5},
+      "expected_overall_score": 4.5
+    }
+  ],
+  "evaluation_criteria": {
+    "must_handle": [
+      "Overconfidence detection",
+      "Communication quality assessment",
+      "Skill gap identification",
+      "Cultural fit concerns",
+      "Incomplete interviews",
+      "Vague vs specific answers",
+      "Negative attitude detection"
+    ],
+    "edge_cases": [
+      "Candidate with right skills but poor communication",
+      "Candidate with weak skills but great learning attitude",
+      "Candidate with strong personality but limited technical depth",
+      "Resume doesn't match actual knowledge"
+    ]
+  }
+}

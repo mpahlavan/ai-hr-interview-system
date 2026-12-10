@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "description": "Scoring rubric for HR interview evaluations",
+  "skill_levels": {
+    "1": {
+      "label": "Novice",
+      "description": "Limited understanding, cannot solve basic problems independently"
+    },
+    "2": {
+      "label": "Beginner",
+      "description": "Basic understanding, can solve simple problems with guidance"
+    },
+    "3": {
+      "label": "Intermediate",
+      "description": "Solid understanding, can solve most problems independently"
+    },
+    "4": {
+      "label": "Advanced",
+      "description": "Strong understanding, can solve complex problems and mentor others"
+    },
+    "5": {
+      "label": "Expert",
+      "description": "Deep expertise, thought leader in the area"
+    }
+  },
+  "communication_dimensions": {
+    "clarity": {
+      "1": "Responses are unclear and hard to follow",
+      "2": "Some unclear points but generally understandable",
+      "3": "Clear and well-structured responses",
+      "4": "Very clear with good examples",
+      "5": "Exceptionally clear and articulate"
+    },
+    "conciseness": {
+      "1": "Very verbose, wastes time",
+      "2": "Somewhat verbose with unnecessary details",
+      "3": "Reasonable balance of detail",
+      "4": "Concise without losing important details",
+      "5": "Perfectly concise and efficient"
+    }
+  },
+  "cultural_fit_dimensions": {
+    "collaboration": {
+      "1": "Prefers working alone, doesn't engage with team",
+      "2": "Limited team collaboration experience",
+      "3": "Works well with others in most situations",
+      "4": "Strong collaborator and team player",
+      "5": "Exceptional at building strong team dynamics"
+    },
+    "learning_mindset": {
+      "1": "Resistant to change and new ideas",
+      "2": "Limited enthusiasm for learning",
+      "3": "Open to learning and feedback",
+      "4": "Actively seeks learning opportunities",
+      "5": "Passionate learner with self-directed growth"
+    }
+  },
+  "recommendation_thresholds": {
+    "strong_yes": {
+      "min_overall_score": 4.5,
+      "max_concerns": 1,
+      "required_matched_skills_percent": 80
+    },
+    "yes": {
+      "min_overall_score": 3.5,
+      "max_concerns": 2,
+      "required_matched_skills_percent": 60
+    },
+    "maybe": {
+      "min_overall_score": 2.5,
+      "max_concerns": 3,
+      "required_matched_skills_percent": 40
+    },
+    "no": {
+      "min_overall_score": 0,
+      "max_concerns": 999,
+      "required_matched_skills_percent": 0
+    }
+  }
+}
